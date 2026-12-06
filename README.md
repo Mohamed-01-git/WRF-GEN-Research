@@ -99,8 +99,6 @@ key: YOUR-USER-ID:YOUR-SECRET-API-KEY
 
 Replace the placeholders with your actual credentials.
 
-Keep your API credentials private. Never upload `.cdsapirc` to GitHub.
-
 ## 4. Clone the Repository
 
 Clone the Docker branch:
@@ -121,7 +119,7 @@ Navigate to the `namelists/` directory and open the appropriate configuration fi
 For example:
 
 ```bash
-vim namelists/namelist.yaml
+vim namelists/namelist.yml
 ```
 
 Example configuration:
