@@ -66,7 +66,7 @@ Instead of using complex mathematical physics formulas to guess variations, **WR
 ## Project Folder Structure
 
 Inside your project folder, you will find:
-- **`bash_scripts/`**: The automated control scripts (`run_it.sh`) that kick off the pipeline.
+- **`bash_scripts/`**: The automated control scripts (`wrfgen.sh`) that kick off the pipeline.
 - **`python_scripts/`**: Python scripts that talk to the weather database and run the AI.
 - **`namelists/`**: Configuration files where you can change dates, locations, and weather settings.
 - **`wrf_inputs/`**: Where downloaded weather files and final simulation outputs (`wrfout_*`) are saved.
