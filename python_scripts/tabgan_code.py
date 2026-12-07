@@ -566,7 +566,7 @@ def add_common_args(p):
     p.add_argument("--adv_max_bin", type=int, default=50)
     p.add_argument("--adv_lr", type=float, default=0.02)
     p.add_argument("--adv_n_estimators", type=int, default=50)
-    p.add_argument("--epochs", type=int, default=150)
+    p.add_argument("--epochs", type=int, default=10)
     p.add_argument("--batch_size", type=int, default=500)
     p.add_argument("--patience", type=int, default=20)
     # step 2: epsilon band

@@ -25,12 +25,18 @@ fi
 workdir="$(realpath "$1")"
 yamlfile="$(realpath "$2")"
 
-code_dir="${workdir}/python_scripts"
+py_dir="${workdir}/python_scripts"
+bash_dir="${workdir}/bash_scripts"
 dataset_dir="${workdir}/datasets"
 status_root="${workdir}/wrf_status"
 
-if [[ ! -d "$code_dir" ]]; then
-    echo "ERROR: CODE directory not found: $code_dir"
+if [[ ! -d "$py_dir" ]]; then
+    echo "ERROR: python directory not found: $code_dir"
+    exit 1
+fi
+
+if [[ ! -d "$bash_dir" ]]; then
+    echo "ERROR: bash directory not found: $bash_dir"
     exit 1
 fi
 
@@ -145,14 +151,14 @@ if [[ "$RUN_TABGAN" == "yes" ]]; then
     echo
     echo "========== DOWNLOADING INPUT DATA =========="
 
-            python "${code_dir}/get_single_level.py" \
+            python "${py_dir}/get_single_level.py" \
                 --root "$workdir" \
                 --year "$YEAR" \
                 --month "$MONTH" \
                 --day "$DAY" \
                 --mode "$MODE"
 
-            python "${code_dir}/levels.py" \
+            python "${py_dir}/levels.py" \
                 --root "$workdir" \
                 --year "$YEAR" \
                 --month "$MONTH" \
@@ -183,7 +189,7 @@ if [[ "$RUN_TABGAN" == "yes" ]]; then
 
         echo "Running surface TabGAN..."
 
-        python "${code_dir}/tabgan_code.py" \
+        python "${py_dir}/tabgan_code.py" \
             --root "$workdir" \
             --year "$YEAR" \
             --month "$MONTH" \
@@ -204,7 +210,7 @@ if [[ "$RUN_TABGAN" == "yes" ]]; then
 
         echo "Running pressure TabGAN..."
 
-        python "${code_dir}/tabgan_level.py" \
+        python "${py_dir}/tabgan_level.py" \
             --root "$workdir" \
             --year "$YEAR" \
             --month "$MONTH" \
@@ -270,7 +276,7 @@ echo "========== WRF PREPARATION =========="
 WPS_BUILD="/WPS"
 WRF_BUILD="/WRF"
 
-NAMELIST_DIR="${workdir}/wrf_namelists"
+NAMELIST_DIR="${workdir}/wrf_inputs"
 
 if [[ ! -d "$WRF_BUILD" ]]; then
     echo "ERROR: WRF installation not found: $WRF_BUILD"
@@ -333,8 +339,8 @@ mkdir -p "$run_dir"
 ln -sfn "$WPS_BUILD"/ "$run_dir/"
 ln -sfn "$WRF_BUILD"/ "$run_dir/"
 
-WPS="${run_dir}/WPS-4.4/namelist.wps"
-INPUT="${run_dir}/WRF-4.4-ARW/run/namelist.input"
+WPS="${run_dir}/WPS/namelist.wps"
+INPUT="${run_dir}/WRF/run/namelist.input"
 
 MET="${run_dir}/WPS/met.txt"
 ML="${run_dir}/WPS/ml.txt"
@@ -415,7 +421,7 @@ for i in $(seq 0 10); do
 
     echo "RUNNING ${ENS}: ${NFILES}/25 files."
 
-    if bash "${code_dir}/wps.sh" \
+    if bash "${bash_dir}/wps.sh" \
         "$YEAR" "$MONTH" "$DAY" "$ENS" "$MODE" "$workdir"; then
 
         NFILES_AFTER=$(count_wrf "$OUT_DIR")
@@ -432,6 +438,10 @@ for i in $(seq 0 10); do
 
 done
 
+
+# ======Vizualise======
+
+python ${py_dir}/visualise_wrfgen.py
 
 # ============================================================
 # 14. FINAL REPORT

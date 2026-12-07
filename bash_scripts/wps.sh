@@ -20,17 +20,18 @@ cd ${workdir}/datasets/run_${year}_${month}_${day}_${mode}
 #  ! -name '*.log' \
 #  -exec ln -s {} \;
 
-ln -s ~/WRF/* .
-ln -s ~/WPS/* .
+#ln -s ~/WRF/* .
+#ln -s ~/WPS/* .
 
 echo "clean the residual files"
 
-#cd WPS-4.4
+cd /WPS
 rm PL*
 rm SFC*
 rm met_em*
 rm GRIBFILE.*
 
+ln -s ungrib/Variable_Tables/Vtable.ECMWF Vtable
 
 ./geogrid.exe
 
@@ -81,14 +82,14 @@ echo "metgrid"
 #cp met_em*  /home/mohamed/EHTPIII/PFE/PFE_CODE/heatwave/${sim}/${ens}/wps_out
 
 
-cd ../run
+cd ../WRF/run
 
 rm -f wrfinput* wrfbdy*
 
 rm met_*
 rm wrfinput*
 
-ln -sf ../met_* .
+ln -sf ../../WPS/met_* .
 ls -lh met_em*
 
 ./real.exe
