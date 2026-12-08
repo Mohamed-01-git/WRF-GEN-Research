@@ -56,7 +56,7 @@ Edit the configuration files in `namelists/` to set the simulation date, atmosph
 Build the Docker image from the project root:
 
 ```bash
-docker build -t wrfgen:test .
+docker build -t wrfgen:latest .
 ```
 
 Launch the workflow:
